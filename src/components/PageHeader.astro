@@ -1,0 +1,18 @@
+---
+import { site, contact } from '../data/site';
+---
+
+<header class="page-header">
+  <div class="page-header-inner">
+    <a class="page-header-brand" href="/">
+      <span class="logo-name">INDIA SAATHI</span>
+      <span class="logo-tag">
+        {site.tagline} · {site.location}
+      </span>
+    </a>
+    <a href={`mailto:${contact.email}`} class="cta-btn page-header-cta" data-open-contact>
+      Book a Free Consultation
+    </a>
+  </div>
+  <div class="gold-bar page-header-bar"></div>
+</header>

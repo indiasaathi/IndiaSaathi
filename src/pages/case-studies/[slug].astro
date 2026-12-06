@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Footer from '../../components/Footer.astro';
+import ContactModal from '../../components/ContactModal.astro';
+import { site, contact } from '../../data/site';
+import { getCaseStudies, formatDate, type CaseStudy } from '../../data/content';
+
+export async function getStaticPaths() {
+  const entries = await getCaseStudies();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CaseStudy;
+}
+
+const { entry } = Astro.props;
+const { title, summary, publishedDate, coverImage } = entry.data;
+const { Content } = await render(entry);
+const canonical = `${site.url}/case-studies/${entry.id}`;
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: summary,
+  mainEntityOfPage: canonical,
+  ...(publishedDate ? { datePublished: publishedDate.toISOString().slice(0, 10) } : {}),
+  ...(coverImage ? { image: new URL(coverImage, site.url).href } : {}),
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+};
+---
+
+<Base
+  title={`${title} – ${site.name}`}
+  description={summary}
+  canonical={canonical}
+  ogType="article"
+  image={coverImage}
+  jsonLd={articleLd}
+>
+  <div class="brochure">
+    <PageHeader />
+    <main class="body page-main">
+      <article class="article">
+        <a class="back-link" href="/case-studies">
+          ← All case studies
+        </a>
+        <div class="section-label">Case Study</div>
+        <h1 class="page-title">{title}</h1>
+        {publishedDate && <p class="article-date">{formatDate(publishedDate)}</p>}
+        <p class="article-summary">{summary}</p>
+        {coverImage && <img class="article-cover" src={coverImage} alt="" />}
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+
+      <aside class="article-cta">
+        <div>
+          <div class="article-cta-title">Need someone you can trust in India?</div>
+          <p class="article-cta-text">
+            Tell us about your property or paperwork back home — confidential, no obligation.
+          </p>
+        </div>
+        <a href={`mailto:${contact.email}`} class="cta-btn" data-open-contact>
+          Book a Free Consultation
+        </a>
+      </aside>
+    </main>
+    <Footer />
+  </div>
+  <ContactModal />
+</Base>

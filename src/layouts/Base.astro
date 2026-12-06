@@ -6,15 +6,19 @@ import '@fontsource/lato/700.css';
 import '../styles/base.css';
 import '../styles/brochure.css';
 import '../styles/modal.css';
+import '../styles/content.css';
 import Meta from '../components/Meta.astro';
 
 interface Props {
   title: string;
   description: string;
   canonical: string;
+  ogType?: 'website' | 'article';
+  image?: string | null;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, ogType, image, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,7 +26,14 @@ const { title, description, canonical } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <Meta title={title} description={description} canonical={canonical} />
+    <Meta
+      title={title}
+      description={description}
+      canonical={canonical}
+      ogType={ogType}
+      image={image}
+      jsonLd={jsonLd}
+    />
   </head>
   <body>
     <slot />

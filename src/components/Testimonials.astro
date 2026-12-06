@@ -1,0 +1,35 @@
+---
+import { getTestimonials } from '../data/content';
+
+interface Props {
+  /** Maximum number of testimonials to show. */
+  limit?: number;
+}
+
+const { limit = 6 } = Astro.props;
+const testimonials = (await getTestimonials()).slice(0, limit);
+---
+
+{testimonials.length > 0 && (
+  <section class="testimonials" aria-labelledby="testimonials-heading">
+    <div class="divider" />
+    <h2 class="section-label" id="testimonials-heading">
+      What Our Clients Say
+    </h2>
+    <div class="testimonial-grid">
+      {testimonials.map(({ data }) => (
+        <figure class="testimonial-card">
+          <div class="testimonial-mark" aria-hidden="true">
+            &ldquo;
+          </div>
+          <blockquote class="testimonial-quote">{data.quote}</blockquote>
+          <figcaption class="testimonial-meta">
+            <span class="testimonial-name">{data.name}</span>
+            {data.location && <span class="testimonial-location">{data.location}</span>}
+            {data.service && <span class="testimonial-service">{data.service}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}

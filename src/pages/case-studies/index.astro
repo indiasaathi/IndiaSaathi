@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CaseStudyCards from '../../components/CaseStudyCards.astro';
+import Footer from '../../components/Footer.astro';
+import ContactModal from '../../components/ContactModal.astro';
+import { site } from '../../data/site';
+import { getCaseStudies } from '../../data/content';
+
+const caseStudies = await getCaseStudies();
+---
+
+<Base
+  title={`Case Studies – ${site.name}`}
+  description="Real examples of how India Saathi manages property, assets and paperwork in India for NRIs living abroad."
+  canonical={`${site.url}/case-studies`}
+>
+  <div class="brochure">
+    <PageHeader />
+    <main class="body page-main">
+      <a class="back-link" href="/">
+        ← Home
+      </a>
+      <div class="section-label">Case Studies</div>
+      <h1 class="page-title">How we help NRIs, in practice</h1>
+      <p class="page-intro">
+        Real engagements, told step by step — what we found, what we did, and how our clients stayed
+        informed from abroad.
+      </p>
+      {caseStudies.length > 0 ? (
+        <CaseStudyCards entries={caseStudies} />
+      ) : (
+        <p class="page-intro">Case studies are coming soon.</p>
+      )}
+    </main>
+    <Footer />
+  </div>
+  <ContactModal />
+</Base>

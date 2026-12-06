@@ -4,7 +4,8 @@
 
 1. Vercel dashboard → **Add New → Project** → import `indiasaathi/IndiaSaathi` from GitHub.
 2. Framework preset auto-detects as **Astro**. `vercel.json` in this repo already pins
-   `buildCommand`, `outputDirectory: dist`, and `installCommand: npm ci` — no manual config needed.
+   `buildCommand` and `installCommand: npm ci`; the Astro Vercel adapter writes its own build
+   output — no manual config needed.
 3. Deploy. Confirm the generated `*.vercel.app` preview URL renders correctly before touching DNS.
 
 ## 2. Add the domain
@@ -51,7 +52,25 @@ shows a live status (pending → valid).
   → verify (Vercel domain verification or a DNS TXT record) → submit
   `https://indiasaathi.com/sitemap-index.xml`
 
-## 6. Ongoing
+## 6. Admin panel (Keystatic Cloud) — one-time setup
+
+The admin at `indiasaathi.com/admin` signs in through **Keystatic Cloud**, so no secrets or Vercel
+environment variables are needed. Do this signed in as the **`indiasaathi` GitHub account** (it owns
+the repo, so it can connect it):
+
+1. Go to [keystatic.cloud](https://keystatic.cloud) → **Sign in with GitHub**.
+2. Create a **team** (e.g. `indiasaathi`), then a **project** in it (e.g. `website`).
+3. Connect the project to the repo **`indiasaathi/IndiaSaathi`** when prompted (this installs
+   Keystatic's GitHub app on that repo only).
+4. Invite Yash to the team (free plan: up to 3 users).
+5. Put the project identifier — `team/project`, e.g. `indiasaathi/website` — into
+   `keystatic.project.mjs` and push to `main`. After the redeploy, `/admin` opens the panel.
+
+To move off Keystatic Cloud later, switch `storage` in `keystatic.config.ts` to `kind: 'github'`
+and add the four `KEYSTATIC_*` env vars in Vercel; content is just files in the repo, so nothing
+is lost.
+
+## 7. Ongoing
 
 - Every push to `main` auto-deploys via the Vercel GitHub integration.
 - Content edits: see [README.md](./README.md#adding--reordering-sections).

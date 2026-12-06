@@ -1,0 +1,28 @@
+---
+import { caseStudyUrl, formatDate, type CaseStudy } from '../data/content';
+
+interface Props {
+  entries: CaseStudy[];
+}
+
+const { entries } = Astro.props;
+---
+
+<div class="case-grid">
+  {entries.map((entry) => (
+    <a class="case-card" href={caseStudyUrl(entry)}>
+      {entry.data.coverImage && (
+        <img class="case-card-cover" src={entry.data.coverImage} alt="" loading="lazy" />
+      )}
+      <div class="case-card-body">
+        <div class="case-card-eyebrow">
+          Case Study
+          {entry.data.publishedDate && <span> · {formatDate(entry.data.publishedDate)}</span>}
+        </div>
+        <h3 class="case-card-title">{entry.data.title}</h3>
+        <p class="case-card-summary">{entry.data.summary}</p>
+        <span class="case-card-link">Read case study →</span>
+      </div>
+    </a>
+  ))}
+</div>

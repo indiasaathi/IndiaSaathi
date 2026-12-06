@@ -1,0 +1,23 @@
+---
+import CaseStudyCards from './CaseStudyCards.astro';
+import { getCaseStudies } from '../data/content';
+
+const LIMIT = 3;
+const all = await getCaseStudies();
+const shown = all.slice(0, LIMIT);
+---
+
+{shown.length > 0 && (
+  <section class="case-teaser" aria-labelledby="case-teaser-heading">
+    <div class="divider" />
+    <h2 class="section-label" id="case-teaser-heading">
+      Case Studies
+    </h2>
+    <CaseStudyCards entries={shown} />
+    {all.length > LIMIT && (
+      <a class="case-all-link" href="/case-studies">
+        View all case studies →
+      </a>
+    )}
+  </section>
+)}
