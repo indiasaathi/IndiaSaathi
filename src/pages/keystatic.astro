@@ -1,0 +1,7 @@
+---
+// Alias of /admin. The site briefly served a permanent (301) redirect /admin → /keystatic, which
+// browsers cache indefinitely; serving the admin here keeps those cached redirects working.
+import AdminPanel from '../components/AdminPanel.astro';
+---
+
+<AdminPanel />

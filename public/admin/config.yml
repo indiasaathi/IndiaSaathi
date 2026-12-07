@@ -1,0 +1,128 @@
+# India Saathi admin panel (Sveltia CMS) — served at /admin.
+# Sign in with "Sign In Using Access Token" and a GitHub token that can write to the repo
+# (see DEPLOY.md). Saves are commits to `main`; Vercel redeploys in about a minute.
+# Keep the collections in sync with src/content.config.ts.
+
+backend:
+  name: github
+  repo: indiasaathi/IndiaSaathi
+  branch: main
+  # Token sign-in only: GitHub OAuth would need a login server we don't run.
+  auth_methods: [token]
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}” (via admin)'
+    update: 'Update {{collection}} “{{slug}}” (via admin)'
+    delete: 'Delete {{collection}} “{{slug}}” (via admin)'
+    uploadMedia: 'Upload “{{path}}” (via admin)'
+    deleteMedia: 'Delete “{{path}}” (via admin)'
+
+app_title: India Saathi Admin
+logo:
+  src: /favicon.svg
+site_url: https://www.indiasaathi.com
+
+media_folder: public/images/case-studies
+public_folder: /images/case-studies
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      # Phone photos are shrunk and converted to WebP in the browser before upload.
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+collections:
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    description: Shown in "What Our Clients Say" on the homepage (6 newest).
+    folder: src/content/testimonials
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{name}}'
+    summary: '{{name}} — {{location}}'
+    sortable_fields: [date, name]
+    fields:
+      - name: name
+        label: Client name
+        widget: string
+        hint: As it should appear on the website, e.g. "R. Mehta" or "Anita S."
+        maxlength: 80
+      - name: location
+        label: Location
+        widget: string
+        required: false
+        hint: e.g. "Dubai, UAE"
+        maxlength: 80
+      - name: service
+        label: Service used (optional)
+        widget: string
+        required: false
+        hint: e.g. "Property Sale" or "PF Closure"
+        maxlength: 60
+      - name: quote
+        label: Testimonial
+        widget: text
+        maxlength: 1000
+      - name: date
+        label: Date
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: published
+        label: Show on website
+        widget: boolean
+        default: true
+
+  - name: caseStudies
+    label: Case Studies
+    label_singular: Case Study
+    description: Listed at /case-studies; the 3 newest also appear on the homepage.
+    folder: src/content/case-studies
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields: [publishedDate, title]
+    preview_path: case-studies/{{slug}}
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        maxlength: 140
+      - name: summary
+        label: Summary
+        widget: text
+        hint: One or two sentences — shown on the case study cards and in Google results.
+        maxlength: 300
+      - name: publishedDate
+        label: Date
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: '{{now}}'
+      - name: coverImage
+        label: Cover photo (optional)
+        widget: image
+        required: false
+      - name: published
+        label: Show on website
+        widget: boolean
+        default: false
+        hint: Leave off while drafting. Turn on and save to publish.
+      - name: body
+        label: Content
+        widget: markdown
+        hint: Paste from Word works. Use the toolbar to turn bold lines into headings.

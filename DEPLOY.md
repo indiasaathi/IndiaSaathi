@@ -52,23 +52,21 @@ shows a live status (pending → valid).
   → verify (Vercel domain verification or a DNS TXT record) → submit
   `https://indiasaathi.com/sitemap-index.xml`
 
-## 6. Admin panel (Keystatic Cloud) — one-time setup
+## 6. Admin panel — sign in with a GitHub token
 
-The admin at `indiasaathi.com/admin` signs in through **Keystatic Cloud**, so no secrets or Vercel
-environment variables are needed. Do this signed in as the **`indiasaathi` GitHub account** (it owns
-the repo, so it can connect it):
+The admin at `indiasaathi.com/admin` (Sveltia CMS) runs entirely in the browser and commits straight
+to the repo, so the site stores nothing and needs no server or Vercel settings. Each admin creates
+their own GitHub token once and pastes it at **Sign In Using Access Token**; the browser remembers it.
+Treat the token like a password; revoke it on GitHub any time.
 
-1. Go to [keystatic.cloud](https://keystatic.cloud) → **Sign in with GitHub**.
-2. Create a **team** (e.g. `indiasaathi`), then a **project** in it (e.g. `website`).
-3. Connect the project to the repo **`indiasaathi/IndiaSaathi`** when prompted (this installs
-   Keystatic's GitHub app on that repo only).
-4. Invite Yash to the team (free plan: up to 3 users).
-5. Put the project identifier — `team/project`, e.g. `indiasaathi/website` — into
-   `keystatic.project.mjs` and push to `main`. After the redeploy, `/admin` opens the panel.
+- **Yash (dager23, collaborator):** GitHub → Settings → Developer settings → Personal access tokens →
+  **Tokens (classic)** → Generate new token (classic) → tick only **`public_repo`** → set an expiry →
+  copy. (Fine-grained tokens can't target a repo owned by another personal account.)
+- **Suresh (indiasaathi, owner):** GitHub → Settings → Developer settings → **Fine-grained tokens** →
+  Generate → Repository access: _Only select repositories_ → `IndiaSaathi` → Permissions:
+  **Contents: Read and write** → copy.
 
-To move off Keystatic Cloud later, switch `storage` in `keystatic.config.ts` to `kind: 'github'`
-and add the four `KEYSTATIC_*` env vars in Vercel; content is just files in the repo, so nothing
-is lost.
+`/keystatic` also opens the admin (kept because an earlier version redirected `/admin` there).
 
 ## 7. Ongoing
 

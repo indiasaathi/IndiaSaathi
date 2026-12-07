@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-// Both collections are edited through the admin panel (keystatic.config.ts) — keep the two
+// Both collections are edited through the admin panel (public/admin/config.yml) — keep the two
 // schemas in sync.
 
 const testimonials = defineCollection({
@@ -18,7 +18,7 @@ const testimonials = defineCollection({
 });
 
 const caseStudies = defineCollection({
-  loader: glob({ pattern: '*.mdoc', base: './src/content/case-studies' }),
+  loader: glob({ pattern: '*.md', base: './src/content/case-studies' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),

@@ -1,0 +1,21 @@
+---
+// India Saathi admin panel (Sveltia CMS). Not linked from the site. Each admin signs in with their
+// own GitHub access token ("Sign In Using Access Token"); edits are committed straight to the repo
+// from the browser and Vercel redeploys. Collections are defined in public/admin/config.yml.
+// The config path is absolute, so the panel works from any URL.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin – India Saathi</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script is:inline src="/admin/sveltia-cms.js"></script>
+  </body>
+</html>

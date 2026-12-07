@@ -9,8 +9,8 @@ Live at [indiasaathi.com](https://indiasaathi.com).
 
 - [Astro](https://astro.build) — every public page is prerendered; zero client JS except the
   contact dialog
-- [Keystatic](https://keystatic.com) — admin panel for testimonials and case studies (the only part
-  that runs on the server, via the Vercel adapter)
+- [Sveltia CMS](https://sveltiacms.app) — browser-only admin panel at `/admin` for testimonials and
+  case studies; commits to GitHub with each admin's own token
 - Plain CSS with custom properties (`src/styles/`) — no framework
 - Deployed on [Vercel](https://vercel.com) from the `main` branch
 
@@ -21,8 +21,8 @@ Live at [indiasaathi.com](https://indiasaathi.com).
   `AssetCard`, `Taxation`, `WhyUs`, `Footer`, `ContactModal`, …)
 - `src/styles/brochure.css` — the full visual design, ported from `reference/brochure.html`
   (the original static template) with responsive breakpoints added.
-- `src/content/testimonials/*.json`, `src/content/case-studies/*.mdoc` — admin-managed content
-  (edited through the admin panel; schemas in `keystatic.config.ts` and `src/content.config.ts`).
+- `src/content/testimonials/*.json`, `src/content/case-studies/*.md` — admin-managed content
+  (edited through the admin panel; schemas in `public/admin/config.yml` and `src/content.config.ts`).
 - `public/images/case-studies/` — photos uploaded through the admin panel.
 - `reference/brochure.html` — the original single-file template this site is built from. Kept for
   reference; not served.
@@ -31,8 +31,8 @@ Live at [indiasaathi.com](https://indiasaathi.com).
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321 — admin at /keystatic edits files on disk
-npm run build      # Vercel build output in .vercel/output/
+npm run dev       # http://localhost:4321 (admin at /admin)
+npm run build      # static output in dist/
 ```
 
 ## Adding / reordering sections
@@ -44,8 +44,8 @@ live in `src/styles/base.css`.
 
 ## Managing testimonials and case studies (admin panel)
 
-Open **[indiasaathi.com/admin](https://indiasaathi.com/admin)** (not linked from the site) and sign
-in with GitHub. Admins: Suresh (the `indiasaathi` GitHub account) and Yash (`dager23`).
+Open **[indiasaathi.com/admin](https://indiasaathi.com/admin)** (not linked from the site) →
+**Sign In Using Access Token** → paste your GitHub token (setup in DEPLOY.md §6).
 
 - **Testimonials** → **Add** → client name (as it should appear, e.g. "R. Mehta"), location,
   optional service, the quote → **Create**. Untick "Show on website" to hide one without deleting.
@@ -57,8 +57,5 @@ in with GitHub. Admins: Suresh (the `indiasaathi` GitHub account) and Yash (`dag
 
 Every save is committed to this GitHub repo and Vercel redeploys automatically — changes are live
 in about a minute. Everything is in git history, so any edit can be undone.
-
-The admin signs in through Keystatic Cloud (free for up to 3 users). The project it uses is set in
-`keystatic.project.mjs`; while that's empty, `/keystatic` shows "not enabled" on the live site.
 
 See [DEPLOY.md](./DEPLOY.md) for deployment, DNS and admin setup.

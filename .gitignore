@@ -31,3 +31,7 @@ Thumbs.db
 
 # claude code local
 .claude/
+
+# admin panel bundle, copied from node_modules at build time
+public/admin/sveltia-cms.js
+public/admin/chunks/

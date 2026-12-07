@@ -1,28 +1,17 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import react from '@astrojs/react';
-import markdoc from '@astrojs/markdoc';
-import keystatic from '@keystatic/astro';
-import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
-// Every public page is prerendered at build time. Only the Keystatic admin (/keystatic,
-// /api/keystatic) runs on demand, which is what the Vercel adapter is for.
+// Fully static. The admin panel (/admin, Sveltia CMS) runs entirely in the browser and commits
+// straight to GitHub with each admin's own access token, so there is no server code.
 export default defineConfig({
   site: 'https://indiasaathi.com',
   trailingSlash: 'never',
-  adapter: vercel(),
   integrations: [
-    react(),
-    markdoc(),
-    keystatic(),
     sitemap({
-      filter: (page) => !page.includes('/keystatic') && !page.includes('/admin'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/keystatic'),
     }),
   ],
-  redirects: {
-    '/admin': '/keystatic',
-  },
   build: {
     format: 'directory',
   },
