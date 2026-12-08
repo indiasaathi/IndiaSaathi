@@ -52,23 +52,7 @@ shows a live status (pending → valid).
   → verify (Vercel domain verification or a DNS TXT record) → submit
   `https://indiasaathi.com/sitemap-index.xml`
 
-## 6. Admin panel — sign in with a GitHub token
-
-The admin at `indiasaathi.com/admin` (Sveltia CMS) runs entirely in the browser and commits straight
-to the repo, so the site stores nothing and needs no server or Vercel settings. Each admin creates
-their own GitHub token once and pastes it at **Sign In Using Access Token**; the browser remembers it.
-Treat the token like a password; revoke it on GitHub any time.
-
-- **Yash (dager23, collaborator):** GitHub → Settings → Developer settings → Personal access tokens →
-  **Tokens (classic)** → Generate new token (classic) → tick only **`public_repo`** → set an expiry →
-  copy. (Fine-grained tokens can't target a repo owned by another personal account.)
-- **Suresh (indiasaathi, owner):** GitHub → Settings → Developer settings → **Fine-grained tokens** →
-  Generate → Repository access: _Only select repositories_ → `IndiaSaathi` → Permissions:
-  **Contents: Read and write** → copy.
-
-`/keystatic` also opens the admin (kept because an earlier version redirected `/admin` there).
-
-## 7. Ongoing
+## 6. Ongoing
 
 - Every push to `main` auto-deploys via the Vercel GitHub integration.
 - Content edits: see [README.md](./README.md#adding--reordering-sections).

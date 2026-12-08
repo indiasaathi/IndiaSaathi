@@ -1,13 +1,9 @@
-# India Saathi admin panel (Sveltia CMS) — served at /admin.
-# Sign in with "Sign In Using Access Token" and a GitHub token that can write to the repo
-# (see DEPLOY.md). Saves are commits to `main`; Vercel redeploys in about a minute.
 # Keep the collections in sync with src/content.config.ts.
 
 backend:
   name: github
   repo: indiasaathi/IndiaSaathi
   branch: main
-  # Token sign-in only: GitHub OAuth would need a login server we don't run.
   auth_methods: [token]
   commit_messages:
     create: 'Add {{collection}} “{{slug}}” (via admin)'
